@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help us time the Weekender!</title>
+<style>
+body{background:#f4f1ea;font:17px/1.5 Arial;color:#07393a;margin:0;padding:22px 12px}
+main{max-width:490px;margin:auto;background:white;padding:24px;border-radius:14px}
+h1{font-size:26px;line-height:1.2;color:#0e5e5e}fieldset{border:0;padding:0;margin:20px 0}legend{font-weight:bold}
+label{display:block;padding:12px 8px;background:#edf6f4;margin:8px 0;border-radius:6px}
+input{accent-color:#0e5e5e}textarea{display:block;box-sizing:border-box;width:100%;font:inherit;padding:8px}
+button{width:100%;background:#0e5e5e;color:white;font:bold 17px Arial;border:none;border-radius:7px;padding:15px}
+small{font-size:13px}output{display:block;text-align:right}
+</style>
+<main>
+<small>THE QUAD CITIES WEEKENDER</small>
+<h1>Help us time the Weekender!</h1>
+<p>We want to make sure the Weekender lands in your inbox when it’s most helpful for planning your weekend.</p>
+<form method="post" action="https://docs.google.com/forms/d/e/1FAIpQLScI4SC9GiFOgBwNSN8raCjtEPSTnpycFPpDtE9UircQUdYfCA/formResponse">
+<fieldset><legend>When would you prefer to receive the Weekender?</legend>
+<label><input type="radio" name="pick" value="1pm" required> Thursday at 1 PM, just like it is now</label>
+<label><input type="radio" name="pick" value="morning"> Thursday morning, with my coffee</label>
+<label><input type="radio" name="pick" value="other"> Other</label>
+<div hidden id="extra"><label for="time">What time works better for you?</label>
+<textarea maxlength="100" rows="2" id="time"></textarea><output for="time">0/100 characters</output></div>
+</fieldset>
+<input type="hidden" name="entry.284570812">
+<button disabled>Submit My Vote</button>
+</form>
+<p>Thanks for helping us make the Weekender better!</p>
+<noscript>Enable JavaScript to vote.</noscript>
+</main>
+<script>
+const f=document.querySelector('form'), field=document.querySelector('#time'), button=f.querySelector('button');
+function refresh(){
+ const other=f.elements.pick.value==='other';
+ document.querySelector('#extra').hidden=!other;
+ field.required=other;
+ field.setCustomValidity(other&&!field.value.trim()?'Please enter a time.':'');
+ document.querySelector('output').textContent=field.value.length+'/100 characters';
+ button.disabled=!f.elements.pick.value;
+}
+f.oninput=refresh;
+window.onpageshow=refresh;
+f.onsubmit=e=>{
+ refresh();
+ const pick=f.elements.pick.value;
+ if(!f.checkValidity()||field.value.length>100||location.origin+location.pathname!=='https://home-team-prescott.github.io/weekender/delivery-time.html'){
+   e.preventDefault();button.textContent='Preview only. No vote sent.';return;
+ }
+ f.elements['entry.284570812'].value='wk0107-'+pick+(pick==='other'?' '+field.value.trim():'');
+ button.disabled=true;
+};
+</script></html>
